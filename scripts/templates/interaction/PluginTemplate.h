@@ -30,8 +30,8 @@
  *
  */
 
-#ifndef(>>> HEADER_GUARD < < <)
-#define(>>> HEADER_GUARD < < <)
+#ifndef (>>>HEADER_GUARD<<<)
+#define (>>>HEADER_GUARD<<<)
 
 #include <list>
 #include <map>
@@ -43,9 +43,9 @@
 namespace scrimmage {
 namespace interaction {
 
-class(>>> PLUGIN_NAME < < <) : public scrimmage::EntityInteraction {
+class (>>>PLUGIN_NAME<<<) : public scrimmage::EntityInteraction {
  public:
-    (>>> PLUGIN_NAME < < <)();
+    (>>>PLUGIN_NAME<<<)();
     bool init(
         std::map<std::string, std::string> & mission_params,
         std::map<std::string, std::string> & plugin_params) override;

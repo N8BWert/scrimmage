@@ -55,26 +55,26 @@ namespace sm = scrimmage_msgs;
 
 REGISTER_PLUGIN(
     scrimmage::Metrics,
-    scrimmage::metrics::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::metrics::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 namespace scrimmage {
 namespace metrics {
 
-(>>> PLUGIN_NAME < < <)::(>>> PLUGIN_NAME < < <)() {}
+(>>>PLUGIN_NAME<<<)::(>>>PLUGIN_NAME<<<)() {}
 
-void(>>> PLUGIN_NAME < < <)::init(std::map<std::string, std::string>& params) {
+void (>>>PLUGIN_NAME<<<)::init(std::map<std::string, std::string>& params) {
     auto groundcoll_cb = [&](scrimmage::MessagePtr<sm::GroundCollision> msg) {
         scores_[msg->data.entity_id()].increment_ground_collisions();
     };
     subscribe<sm::GroundCollision>("GlobalNetwork", "GroundCollision", groundcoll_cb);
 }
 
-bool(>>> PLUGIN_NAME < < <)::step_metrics(double t, double dt) {
+bool (>>>PLUGIN_NAME<<<)::step_metrics(double t, double dt) {
     return true;
 }
 
-void(>>> PLUGIN_NAME < < <)::calc_team_scores() {
+void (>>>PLUGIN_NAME<<<)::calc_team_scores() {
     for (auto& kv : scores_) {
         Score& score = kv.second;
 
@@ -100,14 +100,14 @@ void(>>> PLUGIN_NAME < < <)::calc_team_scores() {
     headers_.push_back("ground_coll");
 }
 
-void(>>> PLUGIN_NAME < < <)::print_team_summaries() {
+void (>>>PLUGIN_NAME<<<)::print_team_summaries() {
     for (std::map<int, Score>::iterator it = team_coll_scores_.begin();
          it != team_coll_scores_.end();
          ++it) {
 
-        cout << "Score: " << it->second.score() << endl;
-        cout << "Ground Collisions: " << it->second.ground_collisions() << endl;
-        cout << sc::generate_chars("-", 70) << endl;
+        std::cout << "Score: " << it->second.score() << std::endl;
+        std::cout << "Ground Collisions: " << it->second.ground_collisions() << std::endl;
+        std::cout << sc::generate_chars("-", 70) << std::endl;
     }
 }
 

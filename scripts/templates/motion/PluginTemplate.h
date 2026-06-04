@@ -29,8 +29,8 @@
  * A Long description goes here.
  *
  */
-#ifndef(>>> HEADER_GUARD < < <)
-#define(>>> HEADER_GUARD < < <)
+#ifndef (>>>HEADER_GUARD<<<)
+#define (>>>HEADER_GUARD<<<)
 
 #include <map>
 #include <string>
@@ -40,7 +40,7 @@
 namespace scrimmage {
 namespace motion {
 
-class(>>> PLUGIN_NAME < < <) : public scrimmage::MotionModel {
+class (>>>PLUGIN_NAME<<<) : public scrimmage::MotionModel {
  public:
     bool init(
         std::map<std::string, std::string> & info,

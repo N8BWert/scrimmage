@@ -48,13 +48,13 @@ namespace sc = scrimmage;
 
 REGISTER_PLUGIN(
     scrimmage::Autonomy,
-    scrimmage::autonomy::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::autonomy::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 namespace scrimmage {
 namespace autonomy {
 
-void(>>> PLUGIN_NAME < < <)::init(std::map<std::string, std::string>& params) {
+void (>>>PLUGIN_NAME<<<)::init(std::map<std::string, std::string>& params) {
     initial_speed_ = sc::get<double>("initial_speed", params, initial_speed_);
 
     desired_alt_idx_ =
@@ -64,7 +64,7 @@ void(>>> PLUGIN_NAME < < <)::init(std::map<std::string, std::string>& params) {
         vars_.declare(VariableIO::Type::desired_heading, VariableIO::Direction::Out);
 }
 
-bool(>>> PLUGIN_NAME < < <)::step_autonomy(double t, double dt) {
+bool (>>>PLUGIN_NAME<<<)::step_autonomy(double t, double dt) {
     // Find nearest entity on other team. Loop through each contact, calculate
     // distance to entity, save the ID of the entity that is closest.
     double min_dist = std::numeric_limits<double>::infinity();

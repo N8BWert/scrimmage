@@ -30,8 +30,8 @@
  *
  */
 
-#ifndef(>>> HEADER_GUARD < < <)
-#define(>>> HEADER_GUARD < < <)
+#ifndef (>>>HEADER_GUARD<<<)
+#define (>>>HEADER_GUARD<<<)
 
 #include <map>
 #include <random>
@@ -46,9 +46,9 @@
 namespace scrimmage {
 namespace sensor {
 
-class(>>> PLUGIN_NAME < < <) : public scrimmage::Sensor {
+class (>>>PLUGIN_NAME<<<) : public scrimmage::Sensor {
  public:
-    (>>> PLUGIN_NAME < < <)();
+    (>>>PLUGIN_NAME<<<)();
     void init(std::map<std::string, std::string> & params) override;
     bool step() override;
 

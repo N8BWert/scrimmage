@@ -44,8 +44,8 @@ namespace sc = scrimmage;
 
 REGISTER_PLUGIN(
     scrimmage::MotionModel,
-    scrimmage::motion::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::motion::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 using boost::algorithm::clamp;
 
@@ -54,7 +54,7 @@ namespace motion {
 
 enum ModelParams { X = 0, Y, Z, YAW, PITCH, MODEL_NUM_ITEMS };
 
-bool(>>> PLUGIN_NAME < < <)::init(
+bool (>>>PLUGIN_NAME<<<)::init(
     std::map<std::string, std::string>& info,
     std::map<std::string, std::string>& params) {
     // Declare variables for controllers
@@ -72,7 +72,7 @@ bool(>>> PLUGIN_NAME < < <)::init(
     return true;
 }
 
-bool(>>> PLUGIN_NAME < < <)::step(double time, double dt) {
+bool (>>>PLUGIN_NAME<<<)::step(double time, double dt) {
     // Get inputs and saturate
     velocity_ = clamp(vars_.input(speed_idx_), -1.0, 1.0);
     turn_rate_ = clamp(vars_.input(turn_rate_idx_), -1.0, 1.0);
@@ -101,7 +101,7 @@ bool(>>> PLUGIN_NAME < < <)::step(double time, double dt) {
     return true;
 }
 
-void(>>> PLUGIN_NAME < < <)::model(const vector_t& x, vector_t& dxdt, double t) {
+void (>>>PLUGIN_NAME<<<)::model(const vector_t& x, vector_t& dxdt, double t) {
     double xy_speed = velocity_ * cos(x[PITCH]);
     dxdt[X] = xy_speed * cos(x[YAW]);
     dxdt[Y] = xy_speed * sin(x[YAW]);

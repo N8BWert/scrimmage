@@ -30,8 +30,8 @@
  *
  */
 
-#ifndef(>>> HEADER_GUARD < < <)
-#define(>>> HEADER_GUARD < < <)
+#ifndef (>>>HEADER_GUARD<<<)
+#define (>>>HEADER_GUARD<<<)
 
 #include <map>
 #include <string>
@@ -41,7 +41,7 @@
 namespace scrimmage {
 namespace controller {
 
-class(>>> PLUGIN_NAME < < <) : public scrimmage::Controller {
+class (>>>PLUGIN_NAME<<<) : public scrimmage::Controller {
  public:
     void init(std::map<std::string, std::string> & params) override;
     bool step(double t, double dt) override;

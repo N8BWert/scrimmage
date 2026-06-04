@@ -49,23 +49,21 @@ namespace sc = scrimmage;
 
 REGISTER_PLUGIN(
     scrimmage::EntityInteraction,
-    scrimmage::interaction::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::interaction::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 namespace scrimmage {
 namespace interaction {
 
-(>>> PLUGIN_NAME < < <)::(>>> PLUGIN_NAME < < <)() {}
+(>>>PLUGIN_NAME<<<)::(>>>PLUGIN_NAME<<<)() {}
 
-bool(>>> PLUGIN_NAME < < <)::init(
+bool (>>>PLUGIN_NAME<<<)::init(
     std::map<std::string, std::string>& mission_params,
     std::map<std::string, std::string>& plugin_params) {
     return true;
 }
 
-bool(
-    >>> PLUGIN_NAME
-    < < <)::step_entity_interaction(std::list<sc::EntityPtr>& ents, double t, double dt) {
+bool (>>>PLUGIN_NAME<<<)::step_entity_interaction(std::list<sc::EntityPtr>& ents, double t, double dt) {
     if (ents.empty()) {
         return true;
     }

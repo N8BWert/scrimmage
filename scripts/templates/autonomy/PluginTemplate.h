@@ -30,8 +30,8 @@
  *
  */
 
-#ifndef(>>> HEADER_GUARD < < <)
-#define(>>> HEADER_GUARD < < <)
+#ifndef (>>>HEADER_GUARD<<<)
+#define (>>>HEADER_GUARD<<<)
 #include <map>
 #include <string>
 
@@ -40,7 +40,7 @@
 namespace scrimmage {
 namespace autonomy {
 
-class(>>> PLUGIN_NAME < < <) : public scrimmage::Autonomy {
+class (>>>PLUGIN_NAME<<<) : public scrimmage::Autonomy {
  public:
     void init(std::map<std::string, std::string> & params) override;
     bool step_autonomy(double t, double dt) override;

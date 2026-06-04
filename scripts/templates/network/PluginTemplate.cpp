@@ -56,27 +56,27 @@ namespace sc = scrimmage;
 
 REGISTER_PLUGIN(
     scrimmage::Network,
-    scrimmage::network::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::network::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 namespace scrimmage {
 namespace network {
 
-(>>> PLUGIN_NAME < < <)::(>>> PLUGIN_NAME < < <)() {}
+(>>>PLUGIN_NAME<<<)::(>>>PLUGIN_NAME<<<)() {}
 
-bool(>>> PLUGIN_NAME < < <)::init(
+bool (>>>PLUGIN_NAME<<<)::init(
     std::map<std::string, std::string>& mission_params,
     std::map<std::string, std::string>& plugin_params) {
     return true;
 }
 
-bool(>>> PLUGIN_NAME < < <)::is_reachable(
+bool (>>>PLUGIN_NAME<<<)::is_reachable(
     const scrimmage::PluginPtr& pub_plugin,
     const scrimmage::PluginPtr& sub_plugin) {
     return true;
 }
 
-bool(>>> PLUGIN_NAME < < <)::is_successful_transmission(
+bool (>>>PLUGIN_NAME<<<)::is_successful_transmission(
     const scrimmage::PluginPtr& pub_plugin,
     const scrimmage::PluginPtr& sub_plugin) {
     return true;

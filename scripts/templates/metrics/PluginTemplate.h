@@ -30,8 +30,8 @@
  *
  */
 
-#ifndef(>>> HEADER_GUARD < < <)
-#define(>>> HEADER_GUARD < < <)
+#ifndef (>>>HEADER_GUARD<<<)
+#define (>>>HEADER_GUARD<<<)
 
 #include <map>
 #include <string>
@@ -68,9 +68,9 @@ class Score {
     double ground_collisions_w_ = 0.0;
 };
 
-class(>>> PLUGIN_NAME < < <) : public scrimmage::Metrics {
+class (>>>PLUGIN_NAME<<<) : public scrimmage::Metrics {
  public:
-    (>>> PLUGIN_NAME < < <)();
+    (>>>PLUGIN_NAME<<<)();
     virtual std::string name() {
         return std::string("(>>>PLUGIN_NAME<<<)");
     }

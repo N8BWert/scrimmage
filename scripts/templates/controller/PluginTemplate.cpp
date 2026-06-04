@@ -49,15 +49,15 @@ namespace sc = scrimmage;
 
 REGISTER_PLUGIN(
     scrimmage::Controller,
-    scrimmage::controller::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::controller::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 namespace scrimmage {
 namespace controller {
 
-void(>>> PLUGIN_NAME < < <)::init(std::map<std::string, std::string>& params) {}
+void (>>>PLUGIN_NAME<<<)::init(std::map<std::string, std::string>& params) {}
 
-bool(>>> PLUGIN_NAME < < <)::step(double t, double dt) {
+bool (>>>PLUGIN_NAME<<<)::step(double t, double dt) {
     return true;
 }
 

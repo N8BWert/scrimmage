@@ -52,15 +52,15 @@ namespace sc = scrimmage;
 
 REGISTER_PLUGIN(
     scrimmage::Sensor,
-    scrimmage::sensor::(>>> PLUGIN_NAME < < <),
-    (>>> PLUGIN_NAME < < <) _plugin)
+    scrimmage::sensor::(>>>PLUGIN_NAME<<<),
+    (>>>PLUGIN_NAME<<<)_plugin)
 
 namespace scrimmage {
 namespace sensor {
 
-(>>> PLUGIN_NAME < < <)::(>>> PLUGIN_NAME < < <)() {}
+(>>>PLUGIN_NAME<<<)::(>>>PLUGIN_NAME<<<)() {}
 
-void(>>> PLUGIN_NAME < < <)::init(std::map<std::string, std::string>& params) {
+void (>>>PLUGIN_NAME<<<)::init(std::map<std::string, std::string>& params) {
     // Use the same generator as the parent so that the simulation is
     // completely deterministic with respect to the simulation seed.
     gener_ = parent_->random()->gener();
@@ -81,7 +81,7 @@ void(>>> PLUGIN_NAME < < <)::init(std::map<std::string, std::string>& params) {
     pub_ = advertise("LocalNetwork", "NoisyState");
 }
 
-bool(>>> PLUGIN_NAME < < <)::step() {
+bool (>>>PLUGIN_NAME<<<)::step() {
     // Make a copy of the current state
     sc::State ns = *(parent_->state_truth());
 
