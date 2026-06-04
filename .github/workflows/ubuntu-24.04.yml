@@ -255,3 +255,47 @@ jobs:
           echo "Pushed multi-arch manifests:"
           echo "  ${IMAGE_NAME}:${SHORT_SHA}"
           echo "  ${IMAGE_NAME}:latest"
+
+  # Test that the generator scripts generate a valid project and plugins
+  test-generators:
+    runs-on: ubuntu-latest
+    container:
+      image: scrimmage:24.04-${{ matrix.platform }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v6
+
+      - name: Setup Scrimmage Plugin Project with the generator
+        run: |
+          # Run the scrimmage project setup generator
+          cd /root/scrimmage/scripts
+          ./create-scrimmage-project.py test-project /root
+
+      - name: Create Scrimmage Plugins with the generator
+        run: |
+          cd /root/scrimmage/scripts
+
+          # Create an autonomy plugin
+          ./generate-plugin.sh autonomy MyFollowBehavior /root/test-project/
+
+          # Create a sensor plugin
+          ./generate-plugin.sh sensor MyNoisyState /root/test-project/
+
+          # Create a controller plugin
+          ./generate-plugin.sh controller MyController /root/test-project/
+
+          # Create an interaction plugin
+          ./generate-plugin.sh interaction MyInteraction /root/test-project/
+
+          # Create a motion model plugin
+          ./generate-plugin.sh motion MyCarModel /root/test-project/
+
+          # Create a metrics plugin
+          ./generate-plugin.sh metrics MyMetrics /root/test-project/
+
+      - name: Build Scrimmage Plugin Project
+        run: |
+          cd /root/test-project
+          mkdir build && cd build
+          cmake ..
+          cmake --build .
